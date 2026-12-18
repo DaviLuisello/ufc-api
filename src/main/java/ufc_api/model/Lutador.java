@@ -107,11 +107,11 @@ public class Lutador {
         this.pontosRanking = pontosRanking;
     }
 
-    public boolean isCampeao() {
+    public boolean getCampeao() {
         return campeao;
     }
 
-    public void setCampeao(boolean campeao) {
+    public void setCampeao(Boolean campeao) {
         this.campeao = campeao;
     }
 

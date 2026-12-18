@@ -67,7 +67,8 @@ public class LutaService {
                 lutadorB.setDerrotas(lutadorB.getDerrotas() + 1);
                 luta.setVencedor(lutadorA);
 
-                if (luta.isDisputaCinturao()) {
+                // Se for disputa de cinturão OU se o perdedor era o campeão, o cinturão muda de mão
+                if (luta.isDisputaCinturao() || Boolean.TRUE.equals(lutadorB.getCampeao())) {
                     lutadorA.setCampeao(true);
                     lutadorB.setCampeao(false);
                 }
@@ -77,7 +78,7 @@ public class LutaService {
                 lutadorA.setDerrotas(lutadorA.getDerrotas() + 1);
                 luta.setVencedor(lutadorB);
 
-                if (luta.isDisputaCinturao()) {
+                if (luta.isDisputaCinturao() || Boolean.TRUE.equals(lutadorA.getCampeao())) {
                     lutadorB.setCampeao(true);
                     lutadorA.setCampeao(false);
                 }
