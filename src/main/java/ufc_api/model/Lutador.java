@@ -17,12 +17,12 @@ public class Lutador {
     private String apelido;
     @Enumerated(EnumType.STRING)
     private CategoriaPeso categoria;
-    private int vitorias,derrotas,empates, noContest;
-    private int pontosRanking = 0;
+    private Integer vitorias,derrotas,empates, noContest;
+    private Integer pontosRanking = 0;
 
     public Lutador(){}
 
-    public Lutador(String nome, String apelido, CategoriaPeso categoria, int vitorias, int derrotas, int empates, int noContest){
+    public Lutador(String nome, String apelido, CategoriaPeso categoria, Integer vitorias, Integer derrotas, Integer empates, Integer noContest){
         this.nome = nome;
         this.apelido = apelido;
         this.categoria = categoria;
@@ -37,71 +37,73 @@ public class Lutador {
         return id;
     }
 
-    public String getNome() {
-        return nome;
-    }
-
-    public String getApelido() {
-        return apelido;
-    }
-
-    public CategoriaPeso getCategoria() {
-        return categoria;
-    }
-
-    public int getVitorias() {
-        return vitorias;
-    }
-
-    public int getDerrotas() {
-        return derrotas;
-    }
-
-    public int getEmpates() {
-        return empates;
-    }
-
-    public int getNoContest() {
-        return noContest;
-    }
-
-    public int getPontosRanking() {
-        return pontosRanking;
-    }
-
     public void setId(Long id) {
         this.id = id;
+    }
+
+    public String getNome() {
+        return nome;
     }
 
     public void setNome(String nome) {
         this.nome = nome;
     }
 
+    public String getApelido() {
+        return apelido;
+    }
+
     public void setApelido(String apelido) {
         this.apelido = apelido;
+    }
+
+    public CategoriaPeso getCategoria() {
+        return categoria;
     }
 
     public void setCategoria(CategoriaPeso categoria) {
         this.categoria = categoria;
     }
 
-    public void setVitorias(int vitorias) {
+    public Integer getVitorias() {
+        return vitorias;
+    }
+
+    public void setVitorias(Integer vitorias) {
         this.vitorias = vitorias;
     }
 
-    public void setDerrotas(int derrotas) {
+    public Integer getDerrotas() {
+        return derrotas;
+    }
+
+    public void setDerrotas(Integer derrotas) {
         this.derrotas = derrotas;
     }
 
-    public void setEmpates(int empates) {
+    public Integer getEmpates() {
+        return empates;
+    }
+
+    public void setEmpates(Integer empates) {
         this.empates = empates;
     }
 
-    public void setNoContest(int noContest) {
+    public Integer getNoContest() {
+        return noContest;
+    }
+
+    public void setNoContest(Integer noContest) {
         this.noContest = noContest;
     }
 
-    public void setPontosRanking(int pontosRanking) {
+    public Integer getPontosRanking() {
+        return pontosRanking;
+    }
+
+    public void setPontosRanking(Integer pontosRanking) {
         this.pontosRanking = pontosRanking;
     }
+
+    
 }
