@@ -66,11 +66,21 @@ public class LutaService {
                 lutadorA.setVitorias(lutadorA.getVitorias() + 1);
                 lutadorB.setDerrotas(lutadorB.getDerrotas() + 1);
                 luta.setVencedor(lutadorA);
+
+                if (luta.isDisputaCinturao()) {
+                    lutadorA.setCampeao(true);
+                    lutadorB.setCampeao(false);
+                }
             } else if (luta.getVencedor().getId().equals(lutadorB.getId())) {
                 lutadorB.setPontosRanking(lutadorB.getPontosRanking() + pontos);
                 lutadorB.setVitorias(lutadorB.getVitorias() + 1);
                 lutadorA.setDerrotas(lutadorA.getDerrotas() + 1);
                 luta.setVencedor(lutadorB);
+
+                if (luta.isDisputaCinturao()) {
+                    lutadorB.setCampeao(true);
+                    lutadorA.setCampeao(false);
+                }
             } else {
                 throw new IllegalArgumentException("O vencedor deve ser um dos lutadores da luta");
             }

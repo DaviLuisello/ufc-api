@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UFC API — Painel de Rankings</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>UFC <span>API</span></h1>
+        <p>Gestão de Lutadores, Lutas e Rankings</p>
+    </header>
+
+    <main class="container">
+        
+        <section class="card">
+            <h2>Cadastrar Lutador</h2>
+            <form id="form-lutador">
+                <div class="grid-2">
+                    <input type="text" id="nome" placeholder="Nome (ex: Alex Pereira)" required>
+                    <input type="text" id="apelido" placeholder="Apelido (ex: Poatan)" required>
+                </div>
+
+                <select id="categoria" required>
+                    <option value="">Selecione a categoria...</option>
+                    <option value="PESO_MOSCA">Peso Mosca</option>
+                    <option value="PESO_GALO">Peso Galo</option>
+                    <option value="PESO_PENA">Peso Pena</option>
+                    <option value="PESO_LEVE">Peso Leve</option>
+                    <option value="PESO_MEIO_MEDIO">Peso Meio-Médio</option>
+                    <option value="PESO_MEDIO">Peso Médio</option>
+                    <option value="PESO_MEIO_PESADO">Peso Meio-Pesado</option>
+                    <option value="PESO_PESADO">Peso Pesado</option>
+                </select>
+
+                <div class="grid-4">
+                    <input type="number" id="vitorias" placeholder="Vitórias" min="0" value="0" required>
+                    <input type="number" id="derrotas" placeholder="Derrotas" min="0" value="0" required>
+                    <input type="number" id="empates" placeholder="Empates" min="0" value="0" required>
+                    <input type="number" id="noContest" placeholder="NC" min="0" value="0" required>
+                </div>
+
+                <button type="submit">Salvar Lutador</button>
+            </form>
+        </section>
+
+        
+        <section class="card">
+            <h2>Registrar Luta</h2>
+            <form id="form-luta">
+                <div class="grid-2">
+                    <select id="lutadorA" required>
+                        <option value="">Lutador A...</option>
+                    </select>
+                    <select id="lutadorB" required>
+                        <option value="">Lutador B...</option>
+                    </select>
+                </div>
+
+                <div class="grid-2">
+                    <select id="vencedor">
+                        <option value="">Vencedor (opcional em empate/NC)</option>
+                    </select>
+                    <select id="metodo" required>
+                        <option value="NOCAUTE">Nocaute (KO/TKO)</option>
+                        <option value="FINALIZACAO">Finalização</option>
+                        <option value="DECISAO">Decisão</option>
+                        <option value="EMPATE">Empate</option>
+                        <option value="NO_CONTEST">No Contest</option>
+                    </select>
+                </div>
+
+                <div class="grid-2 align-center">
+                    <input type="date" id="data" required>
+                    <label class="checkbox">
+                        <input type="checkbox" id="disputaCinturao">
+                        Disputa de Cinturão (+3 pts)
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-red">Registrar Luta</button>
+            </form>
+        </section>
+
+        
+        <section class="card full-width">
+            <div class="ranking-header">
+                <h2>Ranking da Categoria</h2>
+                <select id="filtro-categoria">
+                    <option value="PESO_PESADO">Peso Pesado</option>
+                    <option value="PESO_MEIO_PESADO">Peso Meio-Pesado</option>
+                    <option value="PESO_MEDIO">Peso Médio</option>
+                    <option value="PESO_MEIO_MEDIO">Peso Meio-Médio</option>
+                    <option value="PESO_LEVE">Peso Leve</option>
+                    <option value="PESO_PENA">Peso Pena</option>
+                    <option value="PESO_GALO">Peso Galo</option>
+                    <option value="PESO_MOSCA">Peso Mosca</option>
+                </select>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Lutador</th>
+                        <th>Apelido</th>
+                        <th>Cartel (V-D-E-NC)</th>
+                        <th>Pontos</th>
+                    </tr>
+                </thead>
+                <tbody id="tabela-ranking">
+                    <tr>
+                        <td colspan="5" class="empty">Nenhum lutador cadastrado nesta categoria.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

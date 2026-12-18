@@ -19,6 +19,7 @@ public class Lutador {
     private CategoriaPeso categoria;
     private Integer vitorias,derrotas,empates, noContest;
     private Integer pontosRanking = 0;
+    private boolean campeao = false;
 
     public Lutador(){}
 
@@ -31,6 +32,7 @@ public class Lutador {
         this.empates = empates;
         this.noContest = noContest;
         this.pontosRanking = 0;
+        this.campeao = false;
     }
 
     public Long getId() {
@@ -40,7 +42,7 @@ public class Lutador {
     public void setId(Long id) {
         this.id = id;
     }
-
+    
     public String getNome() {
         return nome;
     }
@@ -103,6 +105,14 @@ public class Lutador {
 
     public void setPontosRanking(Integer pontosRanking) {
         this.pontosRanking = pontosRanking;
+    }
+
+    public boolean isCampeao() {
+        return campeao;
+    }
+
+    public void setCampeao(boolean campeao) {
+        this.campeao = campeao;
     }
 
     

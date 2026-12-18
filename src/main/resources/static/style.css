@@ -1,0 +1,232 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: #0d0d0d;
+    color: #f5f5f5;
+    min-height: 100vh;
+    padding-bottom: 40px;
+}
+
+header {
+    background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%);
+    border-bottom: 3px solid #d20a0a;
+    text-align: center;
+    padding: 28px 16px;
+}
+
+header h1 {
+    font-size: 2.4rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 900;
+}
+
+header h1 span {
+    color: #d20a0a;
+}
+
+header p {
+    color: #a3a3a3;
+    margin-top: 6px;
+    font-size: 0.95rem;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+.card {
+    background-color: #161616;
+    border: 1px solid #2a2a2a;
+    border-radius: 10px;
+    padding: 24px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+.card h2 {
+    font-size: 1.25rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 18px;
+    color: #ffffff;
+    border-left: 4px solid #d20a0a;
+    padding-left: 10px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.align-center {
+    align-items: center;
+}
+
+input, select {
+    width: 100%;
+    padding: 11px 12px;
+    background-color: #222222;
+    border: 1px solid #383838;
+    border-radius: 6px;
+    color: #f5f5f5;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+input:focus, select:focus {
+    border-color: #d20a0a;
+}
+
+.checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    color: #d4d4d4;
+    cursor: pointer;
+}
+
+.checkbox input {
+    width: auto;
+    accent-color: #d20a0a;
+}
+
+button {
+    padding: 12px;
+    background-color: #2a2a2a;
+    color: #ffffff;
+    border: 1px solid #404040;
+    border-radius: 6px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    margin-top: 6px;
+}
+
+button:hover {
+    background-color: #3a3a3a;
+}
+
+button.btn-red {
+    background-color: #d20a0a;
+    border-color: #d20a0a;
+}
+
+button.btn-red:hover {
+    background-color: #b00808;
+}
+
+.ranking-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    gap: 16px;
+}
+
+.ranking-header h2 {
+    margin-bottom: 0;
+}
+
+.ranking-header select {
+    width: auto;
+    min-width: 180px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+}
+
+thead {
+    background-color: #202020;
+}
+
+th, td {
+    padding: 13px 14px;
+    text-align: left;
+    border-bottom: 1px solid #262626;
+}
+
+th {
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    color: #a3a3a3;
+}
+
+tbody tr:hover {
+    background-color: #1f1f1f;
+}
+
+tbody tr:first-child td:first-child {
+    color: #f5b942;
+    font-weight: 900;
+}
+
+.empty {
+    text-align: center;
+    color: #737373;
+    padding: 24px;
+}
+
+
+@media (max-width: 768px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+    .grid-2, .grid-4 {
+        grid-template-columns: 1fr;
+    }
+    .ranking-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+.linha-campeao {
+    background: linear-gradient(90deg, rgba(245, 185, 66, 0.14) 0%, transparent 100%);
+    border-left: 3px solid #f5b942;
+}
+
+.badge-campeao {
+    display: inline-block;
+    background-color: #f5b942;
+    color: #0d0d0d;
+    font-weight: 900;
+    padding: 3px 9px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+}
